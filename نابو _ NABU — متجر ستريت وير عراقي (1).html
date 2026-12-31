@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نابو | NABU — متجر ستريت وير عراقي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#08080a',
+                        charcoal: '#111115',
+                        panel: '#17171d',
+                        gold: '#d4af37',
+                        goldHover: '#e5c454',
+                        sand: '#a8a29e',
+                        ivory: '#f5f5f4'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                        display: ['Cairo', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #08080a;
+            color: #f5f5f4;
+            overflow-x: hidden;
+        }
+        .mesopotamian-bg {
+            background-image:
+                radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.16), transparent 44%),
+                radial-gradient(circle at 14% 85%, rgba(180, 130, 50, 0.09), transparent 46%),
+                linear-gradient(to bottom, rgba(8, 8, 10, 0.75), rgba(8, 8, 10, 0.97));
+        }
+        .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 999px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: #111115; }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- 1. Top Announcement Bar -->
+    <div id="announcement-bar" class="fixed top-0 inset-x-0 z-50 bg-panel/95 border-b border-gold/25 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-9 flex items-center justify-center gap-2.5 text-xs">
+            <span id="announcement-text" class="font-bold text-gold truncate">توصيل مجاني للطلبات فوق 50,000 د.ع | ضمان طباعة سنة كاملة</span>
+            <span id="announcement-countdown" class="hidden shrink-0 px-2 py-0.5 rounded-md bg-gold/15 border border-gold/40 text-gold font-mono text-[11px] font-bold" dir="ltr">00:00:00</span>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Header -->
+    <header class="fixed top-9 inset-x-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+                <a href="#home" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/50 flex items-center justify-center text-gold font-black text-base">N</div>
+                    <div class="leading-tight">
+                        <div class="font-black text-sm sm:text-base tracking-wide text-ivory">نابو <span class="text-gold">| NABU</span></div>
+                        <div class="text-[10px] text-sand hidden sm:block">MESOPOTAMIAN STREETWEAR</div>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-sand">
+                    <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <button type="button" data-action="open-custom" class="hover:text-gold transition-colors">صمّم هوديك</button>
+                    <button type="button" data-action="open-size" class="hover:text-gold transition-colors">دليل القياسات</button>
+                    <button type="button" data-action="open-admin" class="hover:text-gold transition-colors">لوحة التحكم</button>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a id="header-wa" href="https://wa.me/9647821067910" target="_blank" rel="noopener" class="hidden sm:inline-flex px-2.5 py-2 rounded-xl bg-charcoal border border-white/10 hover:border-emerald-500/50 text-xs font-bold text-emerald-400">واتساب</a>
+                <a id="header-ig" href="https://instagram.com/nabu_store10" target="_blank" rel="noopener" class="hidden sm:inline-flex px-2.5 py-2 rounded-xl bg-charcoal border border-white/10 hover:border-gold/50 text-xs font-bold text-sand hover:text-gold">@nabu_store10</a>
+                <button type="button" data-action="open-admin" class="lg:hidden px-2.5 py-2 rounded-xl bg-charcoal border border-white/10 hover:border-gold/50 text-xs font-bold text-sand hover:text-gold">لوحة</button>
+                <button type="button" data-action="open-cart" class="relative px-3.5 py-2 rounded-xl bg-gold hover:bg-goldHover text-obsidian font-extrabold text-xs flex items-center gap-1.5 transition-all">
+                    <span>السلة</span>
+                    <span id="cart-count" class="px-1.5 py-0.5 rounded-md bg-obsidian text-gold font-mono text-[11px]">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Editable Hero Section -->
+    <section id="home" class="relative pt-28 pb-7 sm:pt-32 sm:pb-9 mesopotamian-bg border-b border-white/10">
+        <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-3 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-charcoal/85 border border-white/10 rounded-2xl p-5 sm:p-7 backdrop-blur-sm">
+                <div class="lg:col-span-8 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        <span id="hero-tag">إصدار محدود • قالب تركي أوفرسايز</span>
+                    </div>
+                    <h1 id="hero-title" class="text-2xl sm:text-4xl font-black text-ivory leading-tight">نابو | NABU — إرث الرافدين بروح الشارع الحديث</h1>
+                    <p id="hero-bio" class="text-xs sm:text-sm text-sand leading-relaxed max-w-2xl">
+                        هوديات وتيشيرتات وتطقيم ستريت وير بخامات قطنية ثقيلة 100% مستوحاة من بابل، سرجون، ومعالم بغداد. اطلب مباشرة عبر واتساب مع خيارات مقاسات تصل إلى 3XL.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a href="#collections" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldHover text-obsidian font-extrabold text-xs sm:text-sm transition-all">تسوّق الآن</a>
+                        <button type="button" data-action="open-custom" class="px-4 py-2.5 rounded-xl bg-panel hover:bg-obsidian border border-gold/40 text-gold font-bold text-xs sm:text-sm transition-all">صمّم هوديك</button>
+                        <button type="button" data-action="open-size" class="px-4 py-2.5 rounded-xl bg-panel hover:bg-obsidian border border-white/15 text-ivory font-bold text-xs sm:text-sm transition-all">دليل القياسات</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="relative h-44 sm:h-52 rounded-xl overflow-hidden border border-gold/30 bg-obsidian">
+                        <img id="hero-preview-img" src="" alt="واجهة نابو" class="w-full h-full object-cover hidden" />
+                        <div id="hero-fallback" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-panel via-obsidian to-charcoal">
+                            <div class="text-gold font-black text-2xl tracking-widest">NABU</div>
+                            <div class="text-xs text-sand mt-1">قطن 100% • ضمان طباعة سنة</div>
+                            <div class="mt-3 flex gap-1.5 text-[10px] font-bold">
+                                <span class="px-2 py-1 rounded bg-gold/15 text-gold border border-gold/30">M - 3XL</span>
+                                <span class="px-2 py-1 rounded bg-white/5 text-ivory border border-white/10">بغداد • العراق</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Category Collection Filter Bar -->
+    <section id="collections" class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 pb-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-charcoal border border-white/10 rounded-2xl p-3">
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto scrollbar-thin pb-1 lg:pb-0"></div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                <div class="relative flex-1 sm:w-52">
+                    <input id="search-input" type="search" placeholder="ابحث عن منتج..." class="w-full bg-panel border border-white/10 focus:border-gold rounded-xl py-2 pr-3 pl-8 text-xs text-ivory placeholder:text-sand/70 outline-none" />
+                    <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-sand text-xs">⌕</span>
+                </div>
+                <select id="sort-select" class="bg-panel border border-white/10 focus:border-gold rounded-xl px-3 py-2 text-xs font-bold text-ivory outline-none">
+                    <option value="newest">الترتيب: الأحدث</option>
+                    <option value="price-asc">السعر: الأقل إلى الأعلى</option>
+                    <option value="price-desc">السعر: الأعلى إلى الأقل</option>
+                </select>
+                <span id="results-count" class="text-xs text-sand font-semibold whitespace-nowrap px-1">0 منتج</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Product Grid -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 pb-16">
+        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        <div id="empty-state" class="hidden text-center py-16 bg-charcoal border border-white/10 rounded-2xl mt-4">
+            <p class="text-ivory font-bold text-base">لا توجد منتجات مطابقة للبحث أو القسم</p>
+            <button type="button" data-action="reset-filters" class="mt-3 px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-extrabold">إعادة ضبط الفلاتر</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+            <div class="space-y-2">
+                <div class="text-base font-black text-ivory">نابو <span class="text-gold">| NABU</span></div>
+                <p class="text-sand leading-relaxed">براند ستريت وير عراقي يدمج الرمزية الرافدية مع القالب التركي المريح.</p>
+            </div>
+            <div class="space-y-2">
+                <div class="font-bold text-gold">روابط سريعة</div>
+                <div class="flex flex-col gap-1.5 text-sand">
+                    <a href="#collections" class="hover:text-gold">الكولكشنات</a>
+                    <button type="button" data-action="open-custom" class="text-right hover:text-gold">صمّم هوديك</button>
+                    <button type="button" data-action="open-size" class="text-right hover:text-gold">دليل القياسات</button>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <div class="font-bold text-gold">تواصل مباشر</div>
+                <div class="flex flex-col gap-1.5 text-sand">
+                    <a id="footer-wa" href="https://wa.me/9647821067910" target="_blank" rel="noopener" class="hover:text-gold">واتساب: 07821067910</a>
+                    <a id="footer-ig" href="https://instagram.com/nabu_store10" target="_blank" rel="noopener" class="hover:text-gold">إنستغرام: @nabu_store10</a>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <div class="font-bold text-gold">الإدارة</div>
+                <button type="button" data-action="open-admin" class="px-4 py-2 rounded-xl bg-panel border border-gold/40 text-gold font-bold hover:bg-gold hover:text-obsidian transition-all">فتح لوحة التحكم (1234)</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. Slide-over Cart Drawer -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/75 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-charcoal border-r border-white/10 -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 border-b border-white/10 flex items-center justify-between">
+            <div class="font-black text-base text-ivory">سلة التسوق <span id="drawer-count" class="text-gold text-xs">(0)</span></div>
+            <button type="button" data-action="close-cart" class="w-8 h-8 rounded-lg bg-panel text-sand hover:text-ivory">✕</button>
+        </div>
+
+        <div class="p-4 border-b border-white/10 bg-panel/60 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+                <span id="shipping-status" class="font-bold text-ivory">أضف منتجات للتوصيل المجاني</span>
+                <span id="shipping-pct" class="font-mono text-gold font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-gradient-to-r from-amber-600 to-gold transition-all duration-300" style="width:0%"></div>
+            </div>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3"></div>
+
+        <form id="cart-checkout-form" class="p-4 border-t border-white/10 bg-panel space-y-2.5">
+            <div class="flex items-center justify-between text-sm font-black">
+                <span class="text-sand">المجموع الفرعي:</span>
+                <span id="cart-subtotal" class="text-gold">0 د.ع</span>
+            </div>
+            <input id="cust-name" required type="text" placeholder="الاسم الكامل" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3 py-2 text-xs text-ivory outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+                <input id="cust-phone" required type="tel" placeholder="رقم الهاتف (078...)" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3 py-2 text-xs text-ivory outline-none" />
+                <input id="cust-address" required type="text" placeholder="المحافظة والمنطقة" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3 py-2 text-xs text-ivory outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all">
+                إتمام الطلب عبر واتساب (07821067910)
+            </button>
+        </form>
+    </aside>
+
+    <!-- Product Detail Modal (Explicit Size Selection) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-2xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 relative">
+            <button type="button" data-action="close-product-modal" class="absolute top-3 left-3 z-10 w-8 h-8 rounded-full bg-obsidian/90 text-ivory border border-white/15">✕</button>
+            <div id="pm-image-wrap" class="h-64 md:h-auto bg-obsidian flex items-center justify-center overflow-hidden"></div>
+            <div class="p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <div id="pm-category" class="text-[11px] font-bold text-gold"></div>
+                    <h3 id="pm-title" class="text-xl font-black text-ivory"></h3>
+                    <div id="pm-price" class="text-lg font-black text-gold"></div>
+                    <div id="pm-color-note" class="text-xs text-sand"></div>
+                    <p id="pm-desc" class="text-xs text-sand leading-relaxed"></p>
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-ivory">اختر المقاس:</span>
+                            <span id="pm-size-hint" class="text-[11px] font-bold text-gold">اختر المقاس المطلوب للمتابعة</span>
+                        </div>
+                        <div id="pm-sizes" class="flex flex-wrap gap-1.5"></div>
+                        <p id="pm-size-error" class="hidden mt-1.5 text-[11px] font-bold text-red-400">يرجى اختيار المقاس قبل الإضافة إلى السلة.</p>
+                    </div>
+                </div>
+                <button type="button" data-action="add-modal-to-cart" class="w-full py-3 rounded-xl bg-gold hover:bg-goldHover text-obsidian font-extrabold text-sm">إضافة إلى السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Size Guide Modal -->
+    <div id="size-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-2xl w-full p-5 sm:p-6 relative max-h-[90vh] overflow-y-auto space-y-4">
+            <button type="button" data-action="close-size-modal" class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-panel text-sand hover:text-ivory">✕</button>
+            <div>
+                <div class="text-[11px] font-bold text-gold">TURKISH OVERSIZED FIT</div>
+                <h3 class="text-xl font-black text-ivory">دليل القياسات — القالب التركي</h3>
+            </div>
+            <div class="p-3.5 rounded-xl bg-gold/10 border border-gold/35 text-xs text-ivory leading-relaxed">
+                <strong class="text-gold">ترشيح سريع (طول 180 سم / وزن 105 كجم):</strong> المقاس الأنسب هو <strong class="text-gold">2XL أو 3XL</strong> حسب تفضيلك لوسع الأكتاف (3XL للستايل الأوفرسايز الواسع جداً).
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-white/10">
+                <table class="w-full text-xs text-right">
+                    <thead class="bg-panel text-gold">
+                        <tr>
+                            <th class="p-2.5">المقاس</th>
+                            <th class="p-2.5">الطول</th>
+                            <th class="p-2.5">الوزن</th>
+                            <th class="p-2.5">القصة</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10 bg-obsidian/60">
+                        <tr><td class="p-2.5 font-bold">M</td><td class="p-2.5 text-sand">165 - 172 سم</td><td class="p-2.5 text-sand">60 - 72 كجم</td><td class="p-2.5 text-sand">أوفرسايز خفيف</td></tr>
+                        <tr><td class="p-2.5 font-bold">L</td><td class="p-2.5 text-sand">170 - 178 سم</td><td class="p-2.5 text-sand">72 - 84 كجم</td><td class="p-2.5 text-sand">متوازن</td></tr>
+                        <tr><td class="p-2.5 font-bold">XL</td><td class="p-2.5 text-sand">175 - 183 سم</td><td class="p-2.5 text-sand">84 - 96 كجم</td><td class="p-2.5 text-sand">واسع مريح</td></tr>
+                        <tr><td class="p-2.5 font-bold text-gold">2XL</td><td class="p-2.5">178 - 188 سم</td><td class="p-2.5">96 - 108 كجم</td><td class="p-2.5 text-gold">مثالي لـ 180 سم / 105 كجم</td></tr>
+                        <tr><td class="p-2.5 font-bold text-gold">3XL</td><td class="p-2.5">180 - 195 سم</td><td class="p-2.5">105 - 125+ كجم</td><td class="p-2.5 text-gold">أوفرسايز واسع جداً</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Custom Hoodie Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-lg w-full p-5 sm:p-6 relative max-h-[92vh] overflow-y-auto">
+            <button type="button" data-action="close-custom-modal" class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-panel text-sand hover:text-ivory">✕</button>
+            <div class="text-[11px] font-bold text-gold">CUSTOM STUDIO</div>
+            <h3 class="text-xl font-black text-ivory mb-3">صمّم هوديك الخاص</h3>
+            <form id="custom-hoodie-form" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-sand mb-1">الخامة</label>
+                        <select id="ch-fabric" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2.5 text-ivory outline-none">
+                            <option value="قطن تركي ثقيل 100% (450 GSM)">قطن تركي ثقيل 100% (450 GSM)</option>
+                            <option value="قطن أوفرسايز ناعم 100%">قطن أوفرسايز ناعم 100%</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sand mb-1">مكان الطباعة</label>
+                        <select id="ch-placement" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2.5 text-ivory outline-none">
+                            <option value="الظهر بالكامل + شعار أمامي">الظهر بالكامل + شعار أمامي</option>
+                            <option value="الظهر فقط">الظهر فقط</option>
+                            <option value="الصدر فقط">الصدر فقط</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sand mb-1">اللون المتوفر</label>
+                    <div id="ch-colors" class="flex flex-wrap gap-1.5"></div>
+                    <p id="ch-color-error" class="hidden mt-1 text-[11px] font-bold text-red-400">يرجى اختيار اللون.</p>
+                </div>
+                <div>
+                    <label class="block text-sand mb-1">المقاس المتوفر</label>
+                    <div id="ch-sizes" class="flex flex-wrap gap-1.5"></div>
+                    <p id="ch-size-error" class="hidden mt-1 text-[11px] font-bold text-red-400">يرجى اختيار المقاس.</p>
+                </div>
+                <div>
+                    <label class="block text-sand mb-1">تفاصيل التصميم / ملاحظات *</label>
+                    <textarea id="ch-notes" required rows="3" placeholder="اكتب فكرة التصميم، الخط، أو رابط الصورة..." class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-3 py-2.5 text-ivory outline-none resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">إرسال طلب التصميم إلى واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PIN Gate Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-sm w-full p-6 space-y-4 text-center">
+            <h3 class="text-lg font-black text-ivory">لوحة تحكم نابو</h3>
+            <p class="text-xs text-sand">أدخل الرمز السري (الافتراضي: 1234)</p>
+            <input id="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" class="w-full text-center tracking-[0.4em] text-lg bg-obsidian border border-white/15 focus:border-gold rounded-xl py-2.5 text-ivory outline-none" />
+            <p id="pin-error" class="text-xs text-red-400 hidden">الرمز السري غير صحيح</p>
+            <div class="flex gap-2">
+                <button type="button" data-action="close-pin" class="flex-1 py-2.5 rounded-xl bg-panel text-sand text-xs font-bold">إلغاء</button>
+                <button type="button" data-action="verify-pin" class="flex-1 py-2.5 rounded-xl bg-gold text-obsidian text-xs font-extrabold">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Admin Panel Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/90 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-5xl w-full max-h-[93vh] flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-panel">
+                <div class="font-black text-base text-ivory">لوحة تحكم <span class="text-gold">NABU</span></div>
+                <button type="button" data-action="close-admin" class="px-3 py-1.5 rounded-lg bg-obsidian text-xs font-bold text-sand hover:text-ivory">إغلاق ✕</button>
+            </div>
+
+            <div class="flex gap-1.5 p-3 border-b border-white/10 overflow-x-auto bg-obsidian/50 text-xs font-bold">
+                <button type="button" data-tab="products" class="adm-tab px-4 py-2 rounded-xl bg-gold text-obsidian">المنتجات</button>
+                <button type="button" data-tab="categories" class="adm-tab px-4 py-2 rounded-xl bg-panel text-sand">الأقسام</button>
+                <button type="button" data-tab="custom" class="adm-tab px-4 py-2 rounded-xl bg-panel text-sand">صمّم هوديك بنفسك</button>
+                <button type="button" data-tab="storefront" class="adm-tab px-4 py-2 rounded-xl bg-panel text-sand">الواجهة والإعدادات</button>
+                <button type="button" data-tab="backup" class="adm-tab px-4 py-2 rounded-xl bg-panel text-sand">النسخ الاحتياطي</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto scrollbar-thin p-4 sm:p-6">
+                <!-- Tab: المنتجات -->
+                <div id="adm-products" class="adm-pane grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <form id="product-form" class="lg:col-span-5 bg-panel border border-white/10 rounded-2xl p-4 space-y-3 text-xs">
+                        <div class="flex items-center justify-between">
+                            <h4 id="prod-form-title" class="font-black text-sm text-gold">إضافة منتج جديد</h4>
+                            <button type="button" data-action="reset-product-form" class="text-sand hover:text-ivory">جديد</button>
+                        </div>
+                        <input id="prod-id" type="hidden" />
+                        <div>
+                            <label class="block text-sand mb-1">اسم المنتج *</label>
+                            <input id="prod-title" required type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-sand mb-1">القسم *</label>
+                                <select id="prod-category" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none"></select>
+                            </div>
+                            <div>
+                                <label class="block text-sand mb-1">السعر (د.ع) *</label>
+                                <input id="prod-price" required type="number" min="0" step="500" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">ملاحظة اللون / الخامة</label>
+                            <input id="prod-color-note" type="text" placeholder="مثال: هودي أسود أوفرسايز" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">الوصف</label>
+                            <textarea id="prod-desc" rows="2" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">رابط صورة أو رفع ملف</label>
+                            <input id="prod-image-url" type="text" placeholder="https://..." class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none mb-2" />
+                            <input id="prod-image-file" type="file" accept="image/*" class="w-full text-[11px] text-sand" />
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">المقاسات المتاحة</label>
+                            <div id="prod-sizes" class="flex flex-wrap gap-1.5">
+                                <button type="button" data-s="M" class="ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold">M</button>
+                                <button type="button" data-s="L" class="ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold">L</button>
+                                <button type="button" data-s="XL" class="ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold">XL</button>
+                                <button type="button" data-s="2XL" class="ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold">2XL</button>
+                                <button type="button" data-s="3XL" class="ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold">3XL</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-gold hover:bg-goldHover text-obsidian font-extrabold text-sm">حفظ المنتج</button>
+                    </form>
+                    <div class="lg:col-span-7 space-y-2.5" id="adm-products-list"></div>
+                </div>
+
+                <!-- Tab: الأقسام -->
+                <div id="adm-categories" class="adm-pane hidden max-w-2xl space-y-4 text-xs">
+                    <form id="category-form" class="flex gap-2">
+                        <input id="new-cat-name" required type="text" placeholder="اسم القسم الجديد (مثال: جاكيتات)" class="flex-1 bg-panel border border-white/10 rounded-xl px-3 py-2.5 text-ivory outline-none" />
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-extrabold">إضافة قسم</button>
+                    </form>
+                    <div id="adm-categories-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Tab: صمّم هوديك بنفسك -->
+                <div id="adm-custom" class="adm-pane hidden max-w-3xl space-y-5 text-xs">
+                    <div class="bg-panel border border-white/10 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-sm text-gold">الألوان المتوفرة في «صمّم هوديك»</h4>
+                        <form id="custom-color-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input id="new-color-name" required type="text" placeholder="اسم اللون (مثال: زيتوني)" class="sm:col-span-6 bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            <input id="new-color-hex" type="color" value="#3f4d36" class="sm:col-span-2 h-10 w-full bg-obsidian border border-white/10 rounded-xl p-1 cursor-pointer" />
+                            <button type="submit" class="sm:col-span-4 py-2 rounded-xl bg-gold text-obsidian font-extrabold">إضافة لون</button>
+                        </form>
+                        <div id="adm-custom-colors" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bg-panel border border-white/10 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-sm text-gold">المقاسات المتوفرة في «صمّم هوديك»</h4>
+                        <div id="adm-custom-sizes" class="flex flex-wrap gap-2"></div>
+                        <form id="custom-size-form" class="flex gap-2 pt-1">
+                            <input id="new-custom-size" required type="text" placeholder="إضافة مقاس (مثال: 4XL)" class="flex-1 bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-obsidian font-extrabold">إضافة مقاس</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab: الواجهة والإعدادات -->
+                <div id="adm-storefront" class="adm-pane hidden max-w-3xl">
+                    <form id="storefront-form" class="bg-panel border border-white/10 rounded-2xl p-5 space-y-3.5 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sand mb-1">شارة الواجهة</label>
+                                <input id="sf-tag" type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sand mb-1">حد التوصيل المجاني (د.ع)</label>
+                                <input id="sf-shipping" type="number" min="0" step="1000" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">العنوان الرئيسي</label>
+                            <input id="sf-title" type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">البايو / الوصف التعريفي</label>
+                            <textarea id="sf-bio" rows="2" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sand mb-1">نص الشريط الإعلاني</label>
+                                <input id="sf-ann-text" type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sand mb-1">العدّاد التنازلي (بالساعات)</label>
+                                <input id="sf-ann-hours" type="number" min="0" max="168" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sand mb-1">رقم واتساب</label>
+                                <input id="sf-wa" type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sand mb-1">حساب إنستغرام</label>
+                                <input id="sf-ig" type="text" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sand mb-1">صورة الواجهة (رابط أو رفع ملف)</label>
+                            <input id="sf-hero-url" type="text" placeholder="https://..." class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2 text-ivory outline-none mb-2" />
+                            <div class="flex items-center gap-2">
+                                <input id="sf-hero-file" type="file" accept="image/*" class="text-[11px] text-sand" />
+                                <button type="button" data-action="clear-hero-img" class="px-3 py-1.5 rounded-lg bg-red-950/70 text-red-300 font-bold">إزالة الصورة</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-gold hover:bg-goldHover text-obsidian font-extrabold text-sm">حفظ إعدادات الواجهة</button>
+                    </form>
+                </div>
+
+                <!-- Tab: النسخ الاحتياطي -->
+                <div id="adm-backup" class="adm-pane hidden max-w-3xl space-y-3 text-xs">
+                    <textarea id="backup-json" rows="10" class="w-full bg-obsidian border border-white/10 rounded-xl p-3 font-mono text-[11px] text-ivory outline-none"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-action="copy-json" class="px-4 py-2 rounded-xl bg-panel border border-gold/40 text-gold font-bold">نسخ JSON</button>
+                        <button type="button" data-action="import-json" class="px-4 py-2 rounded-xl bg-gold text-obsidian font-extrabold">استيراد JSON</button>
+                        <button type="button" data-action="reset-defaults" class="px-4 py-2 rounded-xl bg-red-950/70 text-red-300 font-bold">استعادة الافتراضي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-panel border border-gold/50 text-ivory text-xs font-bold shadow-xl"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'nabu_store_v4_stable';
+
+            const STORE_CONFIG = {
+                adminPin: '1234',
+                whatsapp: '07821067910',
+                instagram: 'nabu_store10',
+                freeShippingThreshold: 50000
+            };
+
+            const DEFAULT_DATA = {
+                config: { ...STORE_CONFIG },
+                announcement: {
+                    text: 'توصيل مجاني للطلبات فوق 50,000 د.ع | ضمان طباعة سنة كاملة',
+                    countdownHours: 12,
+                    enabled: true
+                },
+                storefront: {
+                    tag: 'إصدار محدود • قالب تركي أوفرسايز',
+                    title: 'نابو | NABU — إرث الرافدين بروح الشارع الحديث',
+                    bio: 'هوديات وتيشيرتات وتطقيم ستريت وير بخامات قطنية ثقيلة 100% مستوحاة من بابل، سرجون، ومعالم بغداد. اطلب مباشرة عبر واتساب مع خيارات مقاسات تصل إلى 3XL.',
+                    heroImage: ''
+                },
+                customStudio: {
+                    colors: [
+                        { id: 'obs', name: 'أسود فحمي (Obsidian)', hex: '#141418', active: true },
+                        { id: 'grp', name: 'رمادي غرافيت', hex: '#4b5563', active: true },
+                        { id: 'ivo', name: 'عاجي / أوف وايت', hex: '#e7e5e4', active: true },
+                        { id: 'gld', name: 'ذهبي رافدي', hex: '#d4af37', active: false }
+                    ],
+                    sizes: ['M', 'L', 'XL', '2XL', '3XL']
+                },
+                categories: [
+                    { id: 'hoodies', name: 'هوديات أوفرسايز' },
+                    { id: 'sets', name: 'تطقيم ستريت وير' },
+                    { id: 'baghdad', name: 'معالم بغداد' },
+                    { id: 'heritage', name: 'موروث الرافدين' },
+                    { id: 'goods', name: 'NABU Goods' }
+                ],
+                products: [
+                    {
+                        id: 'p1',
+                        title: 'هودي بابل الذهبي',
+                        category: 'hoodies',
+                        price: 38000,
+                        colorNote: 'أسود فحمي • قطن 450 GSM',
+                        desc: 'هودي أوفرسايز بقالب تركي ثقيل مع طباعة بابلية مقاومة للغسيل.',
+                        image: 'https://placehold.co/600x750/111115/d4af37?text=BABYLON+HOODIE',
+                        sizes: ['M', 'L', 'XL', '2XL', '3XL'],
+                        createdAt: 1005
+                    },
+                    {
+                        id: 'p2',
+                        title: 'تطقيم سرجون الكامل',
+                        category: 'sets',
+                        price: 56000,
+                        colorNote: 'جرافيت داكن • طقم كامل',
+                        desc: 'هودي وبنطلون أوفرسايز متناسق بتطريز رافدي بارز.',
+                        image: 'https://placehold.co/600x750/141418/f5f5f4?text=SARGON+SET',
+                        sizes: ['L', 'XL', '2XL', '3XL'],
+                        createdAt: 1004
+                    },
+                    {
+                        id: 'p3',
+                        title: 'تيشيرت بوابة عشتار',
+                        category: 'heritage',
+                        price: 24000,
+                        colorNote: 'أسود مطفي • قطن 100%',
+                        desc: 'تيشيرت واسع الأكتاف بطباعة أمامية وخلفية عالية الدقة.',
+                        image: 'https://placehold.co/600x750/17171d/d4af37?text=ISHTAR+TEE',
+                        sizes: ['M', 'L', 'XL', '2XL'],
+                        createdAt: 1003
+                    },
+                    {
+                        id: 'p4',
+                        title: 'هودي المتنبي الليلي',
+                        category: 'baghdad',
+                        price: 39000,
+                        colorNote: 'أسود فحمي • طباعة خلفية',
+                        desc: 'تصميم مستوحى من أزقة بغداد والخط العربي الحديث.',
+                        image: 'https://placehold.co/600x750/111115/e5c454?text=BAGHDAD+NIGHT',
+                        sizes: ['M', 'L', 'XL', '2XL', '3XL'],
+                        createdAt: 1002
+                    },
+                    {
+                        id: 'p5',
+                        title: 'كاب نابو المعدني',
+                        category: 'goods',
+                        price: 18000,
+                        colorNote: 'أسود • شعار ذهبي',
+                        desc: 'كاب ستريت وير قابل للتعديل مع إبزيم معدني محفور.',
+                        image: 'https://placehold.co/600x750/18181f/d4af37?text=NABU+CAP',
+                        sizes: ['M', 'L', 'XL'],
+                        createdAt: 1001
+                    }
+                ]
+            };
+
+            function cloneDefaults() {
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+
+            function loadState() {
+                const def = cloneDefaults();
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return def;
+                    const parsed = JSON.parse(raw);
+                    return {
+                        config: { ...def.config, ...(parsed.config || {}) },
+                        announcement: { ...def.announcement, ...(parsed.announcement || {}) },
+                        storefront: { ...def.storefront, ...(parsed.storefront || {}) },
+                        customStudio: {
+                            colors: Array.isArray(parsed.customStudio?.colors) && parsed.customStudio.colors.length
+                                ? parsed.customStudio.colors
+                                : def.customStudio.colors,
+                            sizes: Array.isArray(parsed.customStudio?.sizes) && parsed.customStudio.sizes.length
+                                ? parsed.customStudio.sizes
+                                : def.customStudio.sizes
+                        },
+                        categories: Array.isArray(parsed.categories) && parsed.categories.length
+                            ? parsed.categories
+                            : def.categories,
+                        products: Array.isArray(parsed.products) ? parsed.products : def.products
+                    };
+                } catch (_) {
+                    return def;
+                }
+            }
+
+            let state = loadState();
+            let activeCategory = 'all';
+            let cart = [];
+            let cardSizes = {};
+            let modalProduct = null;
+            let modalSize = null;
+            let customColorId = null;
+            let customSize = null;
+            let uploadedProdImg = '';
+            let uploadedHeroImg = state.storefront.heroImage || '';
+            let countdownEnd = Date.now() + (Number(state.announcement.countdownHours || 12) * 3600000);
+
+            function persist() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (_) {
+                    showToast('تعذر الحفظ المحلي (قد يكون حجم الصورة كبيراً)');
+                }
+            }
+
+            function formatIQD(n) {
+                return (Number(n) || 0).toLocaleString('en-US') + ' د.ع';
+            }
+
+            function normalizeWA(phone) {
+                const digits = String(phone || STORE_CONFIG.whatsapp).replace(/\D/g, '');
+                if (digits.startsWith('964')) return digits;
+                if (digits.startsWith('0')) return '964' + digits.slice(1);
+                return '964' + digits;
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+            }
+
+            function applyStorefront() {
+                const waNum = normalizeWA(state.config.whatsapp);
+                const igUser = String(state.config.instagram || 'nabu_store10').replace(/^@/, '');
+                document.getElementById('header-wa').href = `https://wa.me/${waNum}`;
+                document.getElementById('footer-wa').href = `https://wa.me/${waNum}`;
+                document.getElementById('footer-wa').textContent = `واتساب: ${state.config.whatsapp || '07821067910'}`;
+                document.getElementById('header-ig').href = `https://instagram.com/${igUser}`;
+                document.getElementById('footer-ig').href = `https://instagram.com/${igUser}`;
+                document.getElementById('footer-ig').textContent = `إنستغرام: @${igUser}`;
+
+                document.getElementById('announcement-text').textContent = state.announcement.text || '';
+                const cd = document.getElementById('announcement-countdown');
+                const hrs = Number(state.announcement.countdownHours || 0);
+                cd.classList.toggle('hidden', !(state.announcement.enabled && hrs > 0));
+
+                document.getElementById('hero-tag').textContent = state.storefront.tag || '';
+                document.getElementById('hero-title').textContent = state.storefront.title || '';
+                document.getElementById('hero-bio').textContent = state.storefront.bio || '';
+
+                const heroImg = document.getElementById('hero-preview-img');
+                const heroBg = document.getElementById('hero-bg-layer');
+                const heroFallback = document.getElementById('hero-fallback');
+                const imgSrc = (state.storefront.heroImage || '').trim();
+                if (imgSrc) {
+                    heroImg.src = imgSrc;
+                    heroImg.classList.remove('hidden');
+                    heroFallback.classList.add('hidden');
+                    heroBg.style.backgroundImage = `url("${imgSrc}")`;
+                } else {
+                    heroImg.classList.add('hidden');
+                    heroFallback.classList.remove('hidden');
+                    heroBg.style.backgroundImage = '';
+                }
+            }
+
+            function updateCountdown() {
+                const el = document.getElementById('announcement-countdown');
+                if (el.classList.contains('hidden')) return;
+                const rem = Math.max(0, countdownEnd - Date.now());
+                const h = String(Math.floor(rem / 3600000)).padStart(2, '0');
+                const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, '0');
+                const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, '0');
+                el.textContent = `${h}:${m}:${s}`;
+            }
+
+            function renderCategoryTabs() {
+                const wrap = document.getElementById('category-tabs');
+                const total = state.products.length;
+                const allBtn = `<button type="button" data-cat="all" class="cat-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${activeCategory === 'all' ? 'bg-gold text-obsidian' : 'bg-panel text-sand hover:text-ivory'}">الكل (${total})</button>`;
+                const catBtns = state.categories.map(c => {
+                    const count = state.products.filter(p => p.category === c.id).length;
+                    const active = activeCategory === c.id;
+                    return `<button type="button" data-cat="${c.id}" class="cat-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${active ? 'bg-gold text-obsidian' : 'bg-panel text-sand hover:text-ivory'}">${c.name} (${count})</button>`;
+                }).join('');
+                wrap.innerHTML = allBtn + catBtns;
+            }
+
+            function renderProducts() {
+                const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+                const sort = document.getElementById('sort-select').value;
+                let list = state.products.filter(p => {
+                    const catOk = activeCategory === 'all' || p.category === activeCategory;
+                    const qOk = !q || p.title.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q) || (p.colorNote || '').toLowerCase().includes(q);
+                    return catOk && qOk;
+                });
+
+                if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+                else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+                else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                document.getElementById('results-count').textContent = `${list.length} منتج`;
+                const grid = document.getElementById('products-grid');
+                const empty = document.getElementById('empty-state');
+
+                if (!list.length) {
+                    grid.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                grid.innerHTML = list.map(p => {
+                    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['M', 'L', 'XL', '2XL', '3XL'];
+                    const selected = cardSizes[p.id] || sizes[0];
+                    const fallback = `https://placehold.co/600x750/111115/d4af37?text=${encodeURIComponent(p.title)}`;
+                    return `
+                        <article class="bg-charcoal border border-white/10 hover:border-gold/45 rounded-2xl overflow-hidden flex flex-col transition-all">
+                            <button type="button" data-action="open-product" data-id="${p.id}" class="relative aspect-[4/5] w-full bg-obsidian overflow-hidden text-right">
+                                <img src="${p.image || fallback}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" onerror="this.src='${fallback}'" />
+                            </button>
+                            <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
+                                <div class="space-y-1">
+                                    <button type="button" data-action="open-product" data-id="${p.id}" class="text-right font-extrabold text-xs sm:text-sm text-ivory hover:text-gold line-clamp-1">${p.title}</button>
+                                    <div class="text-xs sm:text-sm font-black text-gold">${formatIQD(p.price)}</div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap gap-1">
+                                        ${sizes.map(s => `<button type="button" data-action="pick-card-size" data-id="${p.id}" data-size="${s}" class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${selected === s ? 'bg-gold text-obsidian border-gold' : 'bg-panel text-sand border-white/10'}">${s}</button>`).join('')}
+                                    </div>
+                                    <button type="button" data-action="quick-add" data-id="${p.id}" class="w-full py-2 rounded-xl bg-panel hover:bg-gold hover:text-obsidian border border-gold/30 text-gold font-extrabold text-[11px] transition-all">أضف للسلة</button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            function addToCart(productId, size) {
+                const p = state.products.find(x => x.id === productId);
+                if (!p) return;
+                const sizes = p.sizes && p.sizes.length ? p.sizes : ['M', 'L', 'XL', '2XL', '3XL'];
+                const chosenSize = size || cardSizes[productId] || sizes[0];
+                const existing = cart.find(item => item.id === productId && item.size === chosenSize);
+                if (existing) existing.qty += 1;
+                else cart.push({ id: p.id, title: p.title, price: Number(p.price) || 0, size: chosenSize, image: p.image || '', qty: 1 });
+                renderCart();
+                showToast(`تمت إضافة ${p.title} (${chosenSize}) إلى السلة`);
+            }
+
+            function renderCart() {
+                const count = cart.reduce((acc, i) => acc + i.qty, 0);
+                const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+                document.getElementById('cart-count').textContent = String(count);
+                document.getElementById('drawer-count').textContent = `(${count})`;
+                document.getElementById('cart-subtotal').textContent = formatIQD(subtotal);
+
+                const threshold = Number(state.config.freeShippingThreshold || 50000);
+                const pct = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 100;
+                document.getElementById('shipping-pct').textContent = `${pct}%`;
+                document.getElementById('shipping-bar').style.width = `${pct}%`;
+                document.getElementById('shipping-status').textContent = subtotal >= threshold
+                    ? 'مبروك! حصلت على توصيل مجاني'
+                    : `متبقي ${formatIQD(threshold - subtotal)} للتوصيل المجاني`;
+
+                const wrap = document.getElementById('cart-items');
+                if (!cart.length) {
+                    wrap.innerHTML = '<div class="text-center py-12 text-xs text-sand">السلة فارغة حالياً.</div>';
+                    return;
+                }
+                wrap.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3 bg-panel border border-white/10 rounded-xl p-2.5 text-xs">
+                        <img src="${item.image || 'https://placehold.co/120x150/111115/d4af37?text=NABU'}" alt="${item.title}" class="w-16 h-20 object-cover rounded-lg bg-obsidian shrink-0" />
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="font-bold text-ivory truncate">${item.title}</div>
+                                <div class="text-[11px] text-gold font-bold">المقاس: ${item.size} • ${formatIQD(item.price)}</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-1">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" data-action="cart-qty" data-idx="${idx}" data-delta="-1" class="w-6 h-6 rounded bg-obsidian text-ivory font-bold">-</button>
+                                    <span class="font-mono font-bold px-1">${item.qty}</span>
+                                    <button type="button" data-action="cart-qty" data-idx="${idx}" data-delta="1" class="w-6 h-6 rounded bg-obsidian text-ivory font-bold">+</button>
+                                </div>
+                                <button type="button" data-action="cart-remove" data-idx="${idx}" class="text-red-400 hover:text-red-300 text-[11px] font-bold">حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function toggleCart(open) {
+                const backdrop = document.getElementById('cart-backdrop');
+                const drawer = document.getElementById('cart-drawer');
+                if (open) {
+                    backdrop.classList.remove('hidden');
+                    drawer.classList.remove('-translate-x-full');
+                } else {
+                    backdrop.classList.add('hidden');
+                    drawer.classList.add('-translate-x-full');
+                }
+            }
+
+            function openProductModal(id) {
+                const p = state.products.find(x => x.id === id);
+                if (!p) return;
+                modalProduct = p;
+                modalSize = null;
+
+                const cat = state.categories.find(c => c.id === p.category);
+                document.getElementById('pm-category').textContent = cat ? cat.name : 'نابو';
+                document.getElementById('pm-title').textContent = p.title;
+                document.getElementById('pm-price').textContent = formatIQD(p.price);
+                document.getElementById('pm-color-note').textContent = p.colorNote || '';
+                document.getElementById('pm-desc').textContent = p.desc || '';
+                document.getElementById('pm-size-error').classList.add('hidden');
+                document.getElementById('pm-size-hint').textContent = 'اختر المقاس المطلوب للمتابعة';
+
+                const fallback = `https://placehold.co/600x750/111115/d4af37?text=${encodeURIComponent(p.title)}`;
+                document.getElementById('pm-image-wrap').innerHTML = `<img src="${p.image || fallback}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.src='${fallback}'" />`;
+
+                const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['M', 'L', 'XL', '2XL', '3XL'];
+                document.getElementById('pm-sizes').innerHTML = sizes.map(s => `
+                    <button type="button" data-action="pick-modal-size" data-size="${s}" class="px-3 py-1.5 rounded-xl border text-xs font-bold ${modalSize === s ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-ivory border-white/15 hover:border-gold/60'}">${s}</button>
+                `).join('');
+
+                const m = document.getElementById('product-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeProductModal() {
+                modalProduct = null;
+                modalSize = null;
+                const m = document.getElementById('product-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function openSizeModal() {
+                const m = document.getElementById('size-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeSizeModal() {
+                const m = document.getElementById('size-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function openCustomModal() {
+                const colors = (state.customStudio.colors || []).filter(c => c.active !== false);
+                const sizes = state.customStudio.sizes || ['M', 'L', 'XL', '2XL', '3XL'];
+                customColorId = colors.some(c => c.id === customColorId) ? customColorId : null;
+                customSize = sizes.includes(customSize) ? customSize : null;
+                document.getElementById('ch-color-error').classList.add('hidden');
+                document.getElementById('ch-size-error').classList.add('hidden');
+
+                document.getElementById('ch-colors').innerHTML = colors.length
+                    ? colors.map(c => `<button type="button" data-action="pick-custom-color" data-id="${c.id}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold ${customColorId === c.id ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-ivory border-white/10'}"><span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:${c.hex || '#d4af37'}"></span>${c.name}</button>`).join('')
+                    : '<span class="text-sand">لا توجد ألوان مفعّلة حالياً</span>';
+
+                document.getElementById('ch-sizes').innerHTML = sizes.length
+                    ? sizes.map(s => `<button type="button" data-action="pick-custom-size" data-size="${s}" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold ${customSize === s ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-sand border-white/10'}">${s}</button>`).join('')
+                    : '<span class="text-sand">لا توجد مقاسات مفعّلة حالياً</span>';
+
+                const m = document.getElementById('custom-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeCustomModal() {
+                const m = document.getElementById('custom-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function openAdminGate() {
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-error').classList.add('hidden');
+                const m = document.getElementById('pin-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                setTimeout(() => document.getElementById('pin-input').focus(), 50);
+            }
+
+            function closePinModal() {
+                const m = document.getElementById('pin-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function verifyPin() {
+                const entered = (document.getElementById('pin-input').value || '').trim();
+                const expected = String(state.config.adminPin || STORE_CONFIG.adminPin);
+                if (entered === expected) {
+                    closePinModal();
+                    openAdminModal();
+                } else {
+                    document.getElementById('pin-error').classList.remove('hidden');
+                }
+            }
+
+            function openAdminModal() {
+                switchAdminTab('products');
+                renderAdminProducts();
+                renderAdminCategories();
+                renderAdminCustomStudio();
+                fillStorefrontForm();
+                refreshBackupBox();
+                const m = document.getElementById('admin-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeAdminModal() {
+                const m = document.getElementById('admin-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function switchAdminTab(tab) {
+                document.querySelectorAll('.adm-tab').forEach(btn => {
+                    const active = btn.dataset.tab === tab;
+                    btn.className = active
+                        ? 'adm-tab px-4 py-2 rounded-xl bg-gold text-obsidian'
+                        : 'adm-tab px-4 py-2 rounded-xl bg-panel text-sand';
+                });
+                document.querySelectorAll('.adm-pane').forEach(pane => {
+                    pane.classList.toggle('hidden', pane.id !== 'adm-' + tab);
+                });
+            }
+
+            function resetProductForm() {
+                document.getElementById('prod-form-title').textContent = 'إضافة منتج جديد';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-title').value = '';
+                document.getElementById('prod-price').value = '';
+                document.getElementById('prod-color-note').value = '';
+                document.getElementById('prod-desc').value = '';
+                document.getElementById('prod-image-url').value = '';
+                document.getElementById('prod-image-file').value = '';
+                uploadedProdImg = '';
+                populateProdCategorySelect();
+                document.querySelectorAll('#prod-sizes .ps-btn').forEach(b => {
+                    b.className = 'ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold';
+                });
+            }
+
+            function populateProdCategorySelect(selectedId) {
+                const sel = document.getElementById('prod-category');
+                sel.innerHTML = state.categories.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.name}</option>`).join('');
+            }
+
+            function renderAdminProducts() {
+                populateProdCategorySelect(document.getElementById('prod-category').value);
+                const wrap = document.getElementById('adm-products-list');
+                wrap.innerHTML = state.products.map(p => {
+                    const cat = state.categories.find(c => c.id === p.category);
+                    return `
+                        <div class="bg-panel border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-ivory truncate">${p.title}</div>
+                                <div class="text-[11px] text-sand">${cat ? cat.name : p.category} • <span class="text-gold font-bold">${formatIQD(p.price)}</span></div>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <button type="button" data-action="edit-prod" data-id="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian text-gold font-bold">تعديل</button>
+                                <button type="button" data-action="del-prod" data-id="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-red-950/70 text-red-300 font-bold">حذف</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderAdminCategories() {
+                const wrap = document.getElementById('adm-categories-list');
+                wrap.innerHTML = state.categories.map(c => {
+                    const count = state.products.filter(p => p.category === c.id).length;
+                    return `
+                        <div class="bg-panel border border-white/10 rounded-xl p-3 flex items-center gap-2 text-xs">
+                            <input type="text" value="${c.name}" data-cat-rename="${c.id}" class="flex-1 bg-obsidian border border-white/10 rounded-lg px-3 py-1.5 text-ivory outline-none" />
+                            <span class="text-sand shrink-0">(${count})</span>
+                            <button type="button" data-action="save-cat" data-id="${c.id}" class="px-3 py-1.5 rounded-lg bg-obsidian text-gold font-bold">حفظ</button>
+                            <button type="button" data-action="del-cat" data-id="${c.id}" class="px-3 py-1.5 rounded-lg bg-red-950/70 text-red-300 font-bold">حذف</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderAdminCustomStudio() {
+                const colors = state.customStudio.colors || [];
+                document.getElementById('adm-custom-colors').innerHTML = colors.map(c => `
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-2.5 flex flex-wrap items-center gap-2">
+                        <input type="color" value="${c.hex || '#d4af37'}" data-color-hex="${c.id}" class="h-8 w-10 rounded bg-transparent cursor-pointer" />
+                        <input type="text" value="${c.name}" data-color-name="${c.id}" class="flex-1 min-w-[140px] bg-panel border border-white/10 rounded-lg px-2.5 py-1.5 text-ivory outline-none" />
+                        <label class="flex items-center gap-1.5 px-2 py-1 rounded bg-panel cursor-pointer">
+                            <input type="checkbox" ${c.active !== false ? 'checked' : ''} data-color-active="${c.id}" class="accent-gold" />
+                            <span>متوفر</span>
+                        </label>
+                        <button type="button" data-action="del-color" data-id="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-red-950/70 text-red-300 font-bold">حذف</button>
+                    </div>
+                `).join('');
+
+                const sizes = state.customStudio.sizes || [];
+                document.getElementById('adm-custom-sizes').innerHTML = sizes.map(s => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-gold/35 text-gold font-bold">
+                        ${s}
+                        <button type="button" data-action="del-csize" data-size="${s}" class="text-red-300 hover:text-red-200">✕</button>
+                    </span>
+                `).join('');
+            }
+
+            function fillStorefrontForm() {
+                document.getElementById('sf-tag').value = state.storefront.tag || '';
+                document.getElementById('sf-shipping').value = state.config.freeShippingThreshold ?? 50000;
+                document.getElementById('sf-title').value = state.storefront.title || '';
+                document.getElementById('sf-bio').value = state.storefront.bio || '';
+                document.getElementById('sf-ann-text').value = state.announcement.text || '';
+                document.getElementById('sf-ann-hours').value = state.announcement.countdownHours ?? 12;
+                document.getElementById('sf-wa').value = state.config.whatsapp || STORE_CONFIG.whatsapp;
+                document.getElementById('sf-ig').value = state.config.instagram || STORE_CONFIG.instagram;
+                document.getElementById('sf-hero-url').value = state.storefront.heroImage || '';
+                uploadedHeroImg = state.storefront.heroImage || '';
+            }
+
+            function refreshBackupBox() {
+                document.getElementById('backup-json').value = JSON.stringify(state, null, 2);
+            }
+
+            function readFileAsDataUrl(file, cb) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => cb(String(reader.result || ''));
+                reader.readAsDataURL(file);
+            }
+
+            function bindEvents() {
+                document.addEventListener('click', (e) => {
+                    const tabBtn = e.target.closest('.adm-tab');
+                    if (tabBtn) {
+                        switchAdminTab(tabBtn.dataset.tab);
+                        return;
+                    }
+
+                    const catBtn = e.target.closest('.cat-tab');
+                    if (catBtn) {
+                        activeCategory = catBtn.dataset.cat;
+                        renderCategoryTabs();
+                        renderProducts();
+                        return;
+                    }
+
+                    const el = e.target.closest('[data-action]');
+                    if (!el) return;
+                    const action = el.dataset.action;
+
+                    if (action === 'open-admin') openAdminGate();
+                    else if (action === 'close-pin') closePinModal();
+                    else if (action === 'verify-pin') verifyPin();
+                    else if (action === 'close-admin') closeAdminModal();
+                    else if (action === 'open-cart') toggleCart(true);
+                    else if (action === 'close-cart') toggleCart(false);
+                    else if (action === 'open-size') openSizeModal();
+                    else if (action === 'close-size-modal') closeSizeModal();
+                    else if (action === 'open-custom') openCustomModal();
+                    else if (action === 'close-custom-modal') closeCustomModal();
+                    else if (action === 'close-product-modal') closeProductModal();
+                    else if (action === 'reset-filters') {
+                        activeCategory = 'all';
+                        document.getElementById('search-input').value = '';
+                        renderCategoryTabs();
+                        renderProducts();
+                    } else if (action === 'open-product') {
+                        openProductModal(el.dataset.id);
+                    } else if (action === 'pick-card-size') {
+                        cardSizes[el.dataset.id] = el.dataset.size;
+                        renderProducts();
+                    } else if (action === 'quick-add') {
+                        addToCart(el.dataset.id, cardSizes[el.dataset.id]);
+                    } else if (action === 'pick-modal-size') {
+                        modalSize = el.dataset.size;
+                        if (modalProduct) cardSizes[modalProduct.id] = modalSize;
+                        document.getElementById('pm-size-error').classList.add('hidden');
+                        document.getElementById('pm-size-hint').textContent = `المقاس المختار: ${modalSize}`;
+                        document.querySelectorAll('#pm-sizes button').forEach(btn => {
+                            const isSel = btn.dataset.size === modalSize;
+                            btn.className = `px-3 py-1.5 rounded-xl border text-xs font-bold ${isSel ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-ivory border-white/15 hover:border-gold/60'}`;
+                        });
+                    } else if (action === 'add-modal-to-cart') {
+                        if (!modalProduct) return;
+                        if (!modalSize) {
+                            document.getElementById('pm-size-error').classList.remove('hidden');
+                            return;
+                        }
+                        addToCart(modalProduct.id, modalSize);
+                        closeProductModal();
+                    } else if (action === 'pick-custom-color') {
+                        customColorId = el.dataset.id;
+                        document.getElementById('ch-color-error').classList.add('hidden');
+                        openCustomModal();
+                    } else if (action === 'pick-custom-size') {
+                        customSize = el.dataset.size;
+                        document.getElementById('ch-size-error').classList.add('hidden');
+                        openCustomModal();
+                    } else if (action === 'cart-qty') {
+                        const idx = Number(el.dataset.idx);
+                        const delta = Number(el.dataset.delta);
+                        if (cart[idx]) {
+                            cart[idx].qty += delta;
+                            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+                            renderCart();
+                        }
+                    } else if (action === 'cart-remove') {
+                        cart.splice(Number(el.dataset.idx), 1);
+                        renderCart();
+                    } else if (action === 'reset-product-form') {
+                        resetProductForm();
+                    } else if (action === 'edit-prod') {
+                        const p = state.products.find(x => x.id === el.dataset.id);
+                        if (!p) return;
+                        document.getElementById('prod-form-title').textContent = 'تعديل منتج';
+                        document.getElementById('prod-id').value = p.id;
+                        document.getElementById('prod-title').value = p.title;
+                        document.getElementById('prod-price').value = p.price;
+                        document.getElementById('prod-color-note').value = p.colorNote || '';
+                        document.getElementById('prod-desc').value = p.desc || '';
+                        document.getElementById('prod-image-url').value = p.image || '';
+                        uploadedProdImg = p.image || '';
+                        populateProdCategorySelect(p.category);
+                        const pSizes = p.sizes || [];
+                        document.querySelectorAll('#prod-sizes .ps-btn').forEach(b => {
+                            const active = pSizes.includes(b.dataset.s);
+                            b.className = active
+                                ? 'ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold'
+                                : 'ps-btn px-2.5 py-1 rounded-lg border bg-obsidian text-sand border-white/10 font-bold';
+                        });
+                    } else if (action === 'del-prod') {
+                        state.products = state.products.filter(x => x.id !== el.dataset.id);
+                        persist();
+                        renderCategoryTabs();
+                        renderProducts();
+                        renderAdminProducts();
+                        refreshBackupBox();
+                        showToast('تم حذف المنتج');
+                    } else if (action === 'save-cat') {
+                        const input = document.querySelector(`[data-cat-rename="${el.dataset.id}"]`);
+                        const cat = state.categories.find(c => c.id === el.dataset.id);
+                        if (input && cat && input.value.trim()) {
+                            cat.name = input.value.trim();
+                            persist();
+                            renderCategoryTabs();
+                            renderAdminProducts();
+                            refreshBackupBox();
+                            showToast('تم تحديث القسم');
+                        }
+                    } else if (action === 'del-cat') {
+                        if (state.categories.length <= 1) return showToast('يجب بقاء قسم واحد على الأقل');
+                        const id = el.dataset.id;
+                        state.categories = state.categories.filter(c => c.id !== id);
+                        const fallbackId = state.categories[0].id;
+                        state.products.forEach(p => { if (p.category === id) p.category = fallbackId; });
+                        if (activeCategory === id) activeCategory = 'all';
+                        persist();
+                        renderCategoryTabs();
+                        renderProducts();
+                        renderAdminCategories();
+                        renderAdminProducts();
+                        refreshBackupBox();
+                        showToast('تم حذف القسم ونقل منتجاته');
+                    } else if (action === 'del-color') {
+                        state.customStudio.colors = state.customStudio.colors.filter(c => c.id !== el.dataset.id);
+                        persist();
+                        renderAdminCustomStudio();
+                        refreshBackupBox();
+                        showToast('تم حذف اللون');
+                    } else if (action === 'del-csize') {
+                        if (state.customStudio.sizes.length <= 1) return showToast('يجب بقاء مقاس واحد على الأقل');
+                        state.customStudio.sizes = state.customStudio.sizes.filter(s => s !== el.dataset.size);
+                        persist();
+                        renderAdminCustomStudio();
+                        refreshBackupBox();
+                        showToast('تم حذف المقاس');
+                    } else if (action === 'clear-hero-img') {
+                        uploadedHeroImg = '';
+                        document.getElementById('sf-hero-url').value = '';
+                        document.getElementById('sf-hero-file').value = '';
+                    } else if (action === 'copy-json') {
+                        const ta = document.getElementById('backup-json');
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (_) {}
+                        showToast('تم نسخ JSON');
+                    } else if (action === 'import-json') {
+                        try {
+                            const parsed = JSON.parse(document.getElementById('backup-json').value);
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                            state = loadState();
+                            applyStorefront();
+                            renderCategoryTabs();
+                            renderProducts();
+                            renderAdminProducts();
+                            renderAdminCategories();
+                            renderAdminCustomStudio();
+                            fillStorefrontForm();
+                            showToast('تم استيراد النسخة الاحتياطية');
+                        } catch (_) {
+                            showToast('صيغة JSON غير صالحة');
+                        }
+                    } else if (action === 'reset-defaults') {
+                        state = cloneDefaults();
+                        persist();
+                        applyStorefront();
+                        renderCategoryTabs();
+                        renderProducts();
+                        renderAdminProducts();
+                        renderAdminCategories();
+                        renderAdminCustomStudio();
+                        fillStorefrontForm();
+                        refreshBackupBox();
+                        showToast('تمت استعادة الإعدادات الافتراضية');
+                    }
+                });
+
+                document.getElementById('cart-backdrop').addEventListener('click', () => toggleCart(false));
+                document.getElementById('search-input').addEventListener('input', renderProducts);
+                document.getElementById('sort-select').addEventListener('change', renderProducts);
+                document.getElementById('pin-input').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); verifyPin(); }
+                });
+
+                document.getElementById('prod-sizes').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.ps-btn');
+                    if (!btn) return;
+                    const isOn = btn.className.includes('bg-gold');
+                    btn.className = isOn
+                        ? 'ps-btn px-2.5 py-1 rounded-lg border bg-obsidian text-sand border-white/10 font-bold'
+                        : 'ps-btn px-2.5 py-1 rounded-lg border bg-gold text-obsidian border-gold font-bold';
+                });
+
+                document.getElementById('prod-image-file').addEventListener('change', (e) => {
+                    readFileAsDataUrl(e.target.files?.[0], (url) => {
+                        uploadedProdImg = url;
+                        document.getElementById('prod-image-url').value = url;
+                    });
+                });
+
+                document.getElementById('sf-hero-file').addEventListener('change', (e) => {
+                    readFileAsDataUrl(e.target.files?.[0], (url) => {
+                        uploadedHeroImg = url;
+                        document.getElementById('sf-hero-url').value = url;
+                    });
+                });
+
+                document.getElementById('product-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('prod-id').value || ('p_' + Date.now().toString(36));
+                    const title = document.getElementById('prod-title').value.trim();
+                    const category = document.getElementById('prod-category').value;
+                    const price = Number(document.getElementById('prod-price').value) || 0;
+                    const colorNote = document.getElementById('prod-color-note').value.trim();
+                    const desc = document.getElementById('prod-desc').value.trim();
+                    const image = (document.getElementById('prod-image-url').value.trim() || uploadedProdImg || '').trim();
+                    const sizes = [...document.querySelectorAll('#prod-sizes .ps-btn')]
+                        .filter(b => b.className.includes('bg-gold'))
+                        .map(b => b.dataset.s);
+
+                    const existingIdx = state.products.findIndex(p => p.id === id);
+                    const record = {
+                        id,
+                        title,
+                        category,
+                        price,
+                        colorNote,
+                        desc,
+                        image,
+                        sizes: sizes.length ? sizes : ['M', 'L', 'XL', '2XL', '3XL'],
+                        createdAt: existingIdx >= 0 ? state.products[existingIdx].createdAt : Date.now()
+                    };
+                    if (existingIdx >= 0) state.products[existingIdx] = record;
+                    else state.products.unshift(record);
+
+                    persist();
+                    renderCategoryTabs();
+                    renderProducts();
+                    renderAdminProducts();
+                    refreshBackupBox();
+                    resetProductForm();
+                    showToast('تم حفظ المنتج');
+                });
+
+                document.getElementById('category-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const inp = document.getElementById('new-cat-name');
+                    const name = inp.value.trim();
+                    if (!name) return;
+                    state.categories.push({ id: 'cat_' + Date.now().toString(36), name });
+                    inp.value = '';
+                    persist();
+                    renderCategoryTabs();
+                    renderAdminCategories();
+                    renderAdminProducts();
+                    refreshBackupBox();
+                    showToast('تمت إضافة القسم');
+                });
+
+                document.getElementById('custom-color-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nameInp = document.getElementById('new-color-name');
+                    const hexInp = document.getElementById('new-color-hex');
+                    const name = nameInp.value.trim();
+                    if (!name) return;
+                    state.customStudio.colors.push({ id: 'clr_' + Date.now().toString(36), name, hex: hexInp.value || '#d4af37', active: true });
+                    nameInp.value = '';
+                    persist();
+                    renderAdminCustomStudio();
+                    refreshBackupBox();
+                    showToast('تمت إضافة اللون');
+                });
+
+                document.getElementById('custom-size-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const inp = document.getElementById('new-custom-size');
+                    const s = inp.value.trim().toUpperCase();
+                    if (!s) return;
+                    if (!state.customStudio.sizes.includes(s)) state.customStudio.sizes.push(s);
+                    inp.value = '';
+                    persist();
+                    renderAdminCustomStudio();
+                    refreshBackupBox();
+                    showToast('تمت إضافة المقاس');
+                });
+
+                document.getElementById('adm-custom-colors').addEventListener('change', (e) => {
+                    const hexId = e.target.dataset.colorHex;
+                    const nameId = e.target.dataset.colorName;
+                    const actId = e.target.dataset.colorActive;
+                    if (hexId) {
+                        const c = state.customStudio.colors.find(x => x.id === hexId);
+                        if (c) c.hex = e.target.value;
+                    } else if (nameId) {
+                        const c = state.customStudio.colors.find(x => x.id === nameId);
+                        if (c) c.name = e.target.value.trim() || c.name;
+                    } else if (actId) {
+                        const c = state.customStudio.colors.find(x => x.id === actId);
+                        if (c) c.active = e.target.checked;
+                    }
+                    persist();
+                    refreshBackupBox();
+                });
+
+                document.getElementById('storefront-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    state.storefront.tag = document.getElementById('sf-tag').value.trim();
+                    state.config.freeShippingThreshold = Number(document.getElementById('sf-shipping').value) || 0;
+                    state.storefront.title = document.getElementById('sf-title').value.trim();
+                    state.storefront.bio = document.getElementById('sf-bio').value.trim();
+                    state.announcement.text = document.getElementById('sf-ann-text').value.trim();
+                    const hrs = Number(document.getElementById('sf-ann-hours').value) || 0;
+                    state.announcement.countdownHours = hrs;
+                    countdownEnd = Date.now() + hrs * 3600000;
+                    state.config.whatsapp = document.getElementById('sf-wa').value.trim() || STORE_CONFIG.whatsapp;
+                    state.config.instagram = document.getElementById('sf-ig').value.trim() || STORE_CONFIG.instagram;
+                    const urlVal = document.getElementById('sf-hero-url').value.trim();
+                    state.storefront.heroImage = urlVal || uploadedHeroImg || '';
+
+                    persist();
+                    applyStorefront();
+                    renderCart();
+                    refreshBackupBox();
+                    showToast('تم حفظ إعدادات الواجهة');
+                });
+
+                document.getElementById('custom-hoodie-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const colors = (state.customStudio.colors || []).filter(c => c.active !== false);
+                    const chosen = colors.find(c => c.id === customColorId);
+                    let ok = true;
+                    if (!chosen) { document.getElementById('ch-color-error').classList.remove('hidden'); ok = false; }
+                    if (!customSize) { document.getElementById('ch-size-error').classList.remove('hidden'); ok = false; }
+                    if (!ok) return;
+
+                    const fabric = document.getElementById('ch-fabric').value;
+                    const placement = document.getElementById('ch-placement').value;
+                    const notes = document.getElementById('ch-notes').value.trim();
+                    const msg = `طلب «صمّم هوديك» — نابو | NABU\nالخامة: ${fabric}\nاللون: ${chosen.name}\nمكان الطباعة: ${placement}\nالمقاس: ${customSize}\nالتفاصيل: ${notes}`;
+                    window.open(`https://wa.me/${normalizeWA(state.config.whatsapp)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+                    closeCustomModal();
+                });
+
+                document.getElementById('cart-checkout-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!cart.length) return showToast('السلة فارغة');
+                    const name = document.getElementById('cust-name').value.trim();
+                    const phone = document.getElementById('cust-phone').value.trim();
+                    const address = document.getElementById('cust-address').value.trim();
+                    const lines = cart.map(i => `- ${i.title} (${i.size}) × ${i.qty} = ${formatIQD(i.price * i.qty)}`);
+                    const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+                    const threshold = Number(state.config.freeShippingThreshold || 50000);
+                    const shippingNote = subtotal >= threshold ? 'مجاني' : 'حسب المنطقة';
+                    const msg = `طلب جديد — نابو | NABU\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n\nالمنتجات:\n${lines.join('\n')}\n\nالمجموع: ${formatIQD(subtotal)}\nالتوصيل: ${shippingNote}`;
+                    window.open(`https://wa.me/${normalizeWA(state.config.whatsapp)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+                });
+            }
+
+            function init() {
+                try {
+                    bindEvents();
+                    applyStorefront();
+                    renderCategoryTabs();
+                    renderProducts();
+                    renderCart();
+                    resetProductForm();
+                    updateCountdown();
+                    setInterval(updateCountdown, 1000);
+                } catch (err) {
+                    console.error('NABU init error:', err);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
